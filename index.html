@@ -22,22 +22,19 @@
 
     <!-- sistema de diseño con @theme + modo oscuro con la clase .dark -->
     <style type="text/tailwindcss">
-      @custom-variant dark (&:where(.dark, .dark *));
-      @theme {
-        @theme static {
-          --color-piedra: #e4e2dd;
-          --color-niebla: #f3f2ef;
-          --color-papel: #fbfaf7;
-          --color-grafito: #161616;
-          --color-carbon: #232323;
-          --color-acero: #85837e;
-          --color-rec: #ff4a1c;
-          --color-flash: #f4c21b;
+      @theme static {
+        --color-piedra: #e4e2dd;
+        --color-niebla: #f3f2ef;
+        --color-papel: #fbfaf7;
+        --color-grafito: #161616;
+        --color-carbon: #232323;
+        --color-acero: #85837e;
+        --color-rec: #ff4a1c;
+        --color-flash: #f4c21b;
 
-          --font-titulo: "Space Grotesk", system-ui, sans-serif;
-          --font-texto: "Inter", system-ui, sans-serif;
-          --font-tecnica: "JetBrains Mono", ui-monospace, monospace;
-        }
+        --font-titulo: "seabass-vf", Georgia, serif;
+        --font-texto: "oigle", system-ui, sans-serif;
+        --font-tecnica: "JetBrains Mono", ui-monospace, monospace;
       }
     </style>
   </head>
@@ -53,3 +50,57 @@
   <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"></script>
   <script src="js/script.js"></script>
 </html>
+<body class="bg-piedra font-texto text-grafito antialiased">
+  <a href="#contenido" class="saltar-enlace">Saltar al contenido</a>
+
+  <!-- Barra de progreso de lectura (CSS scroll()) -->
+  <div class="barra-progreso" aria-hidden="true"></div>
+
+  <!-- Flash a pantalla completa (lo usa la cámara desechable) -->
+  <div class="flash" aria-hidden="true"></div>
+
+  <!-- ============ CABECERA ============ -->
+  <header class="cabecera fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-6 md:pt-4">
+    <div
+      class="cabecera-cristal mx-auto flex max-w-7xl items-center justify-between rounded-full px-4 py-2.5 md:px-6"
+    >
+      <a
+        href="#inicio"
+        class="logo font-titulo text-xl font-bold tracking-tight"
+        aria-label="CLICK, volver al inicio"
+      >
+        click<span class="text-rec">.</span>
+      </a>
+
+      <nav aria-label="Navegación principal" class="hidden md:block">
+        <ul class="flex items-center gap-1 font-tecnica text-xs uppercase">
+          <li><a class="nav-enlace" href="#indice">Cámaras</a></li>
+          <li><a class="nav-enlace" href="#reflex">Por dentro</a></li>
+          <li><a class="nav-enlace" href="#comparativa">Comparativa</a></li>
+          <li>
+            <a class="boton boton--rec ml-2" href="#test">¿Qué cámara eres?</a>
+          </li>
+        </ul>
+      </nav>
+
+      <span
+        class="rec-indicador hidden font-tecnica text-xs uppercase lg:inline-flex"
+        aria-hidden="true"
+      >
+        <span class="rec-punto"></span>Rec
+      </span>
+
+      <button
+        id="abrir-menu"
+        class="boton-menu md:hidden"
+        type="button"
+        aria-expanded="false"
+        aria-controls="menu"
+      >
+        <span class="sr-only">Abrir menú</span>
+        <span class="boton-menu-linea boton-menu-linea--1"></span>
+        <span class="boton-menu-linea boton-menu-linea--2"></span>
+      </button>
+    </div>
+  </header>
+</body>

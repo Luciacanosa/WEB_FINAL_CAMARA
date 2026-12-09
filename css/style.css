@@ -1,0 +1,184 @@
+/* ==========================================================================
+   CLICK. · Hoja de estilos propia
+   Organización: @font-face → @layer base → @layer components → @layer utilities
+   Los colores y las tipografías salen del @theme de Tailwind (index.html).
+   ========================================================================== */
+
+@layer theme, base, components, utilities;
+
+/* ---------- Tipografía técnica local (JetBrains Mono, licencia SIL OFL) ----------
+   Seabass (títulos) y Oigle (textos) vienen de Adobe Fonts, enlazadas en el <head> */
+@font-face { font-family: "JetBrains Mono"; src: url("../fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("../fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+
+  body { overflow-x: clip; }
+
+  ::selection { background: var(--color-rec); color: var(--color-papel); }
+
+  img { user-select: none; }
+
+  :focus-visible {
+    outline: 2px solid var(--color-rec);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* Oigle solo tiene un peso: las negritas del texto van en Seabass */
+  strong { font-family: var(--font-titulo); font-weight: 600; }
+
+  /* Evitar el parpadeo: si hay JavaScript, la cabecera y la portada
+     empiezan ocultas y GSAP las muestra al empezar la intro */
+  .js .cabecera,
+  .js .portada {
+    visibility: hidden;
+  }
+
+  model-viewer {
+    --poster-color: transparent;
+    background: transparent;
+  }
+}
+
+
+/* ==========================================================================
+   COMPONENTES
+   ========================================================================== */
+@layer components {
+
+  /* ---------- Accesibilidad: saltar al contenido ---------- */
+  .saltar-enlace {
+    position: fixed; left: 1rem; top: -4rem; z-index: 100;
+    padding: 0.6rem 1rem; border-radius: 999px;
+    background: var(--color-grafito); color: var(--color-niebla);
+    font-family: var(--font-tecnica); font-size: 0.75rem; text-transform: uppercase;
+    transition: top 0.2s;
+  }
+  .saltar-enlace:focus { top: 1rem; }
+
+  /* ---------- Barra de progreso: la hace crecer GSAP con scrub (js/main.js) ---------- */
+  .barra-progreso {
+    position: fixed; inset: 0 0 auto 0; z-index: 60;
+    height: 4px;
+    background: var(--color-rec);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+
+  /* ---------- Cabecera de cristal (liquid glass) ---------- */
+  .cabecera-cristal {
+    background: color-mix(in srgb, var(--color-niebla) 62%, transparent);
+    backdrop-filter: blur(18px) saturate(1.4);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    border: 1px solid color-mix(in srgb, white 60%, transparent);
+    box-shadow: 0 10px 30px -18px rgb(0 0 0 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.6);
+  }
+
+  .logo { transition: color 0.2s; }
+  .logo:hover { color: var(--color-rec); }
+
+  .nav-enlace {
+    position: relative; display: inline-block;
+    padding: 0.5rem 0.8rem; border-radius: 999px;
+    transition: background-color 0.25s, color 0.25s;
+  }
+  .nav-enlace:hover, .nav-enlace:focus-visible { background: var(--color-grafito); color: var(--color-niebla); }
+
+  .rec-indicador { align-items: center; gap: 0.45rem; color: var(--color-carbon); }
+  .rec-punto {
+    width: 0.55rem; height: 0.55rem; border-radius: 50%;
+    background: var(--color-rec);
+    animation: parpadeo 1.6s step-end infinite;
+  }
+
+  /* Botón hamburguesa */
+  .boton-menu {
+    display: grid; place-content: center; gap: 6px;
+    width: 2.6rem; height: 2.6rem; border-radius: 50%;
+    background: var(--color-grafito);
+    transition: background-color 0.25s, transform 0.25s;
+  }
+  .boton-menu:hover { background: var(--color-rec); }
+  .boton-menu-linea {
+    display: block; width: 1.1rem; height: 2px; border-radius: 2px;
+    background: var(--color-niebla);
+    transition: transform 0.35s cubic-bezier(.7,0,.2,1);
+  }
+  .boton-menu[aria-expanded="true"] .boton-menu-linea--1 { transform: translateY(4px) rotate(45deg); }
+  .boton-menu[aria-expanded="true"] .boton-menu-linea--2 { transform: translateY(-4px) rotate(-45deg); }
+
+  /* Menú a pantalla completa: empieza oculto (lo abre la timeline) */
+  .menu { visibility: hidden; }
+  .menu-enlace {
+    display: inline-flex; align-items: baseline; gap: 0.8rem;
+    padding-block: 0.25rem;
+    /* OJO: GSAP anima el transform de este enlace, así que el hover usa la propiedad translate */
+    transition: color 0.2s, translate 0.3s;
+  }
+  .menu-enlace:hover, .menu-enlace:focus-visible { color: var(--color-rec); translate: 6px 0; }
+
+  /* ---------- Botones ---------- */
+  .boton {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.75rem 1.25rem; border-radius: 999px;
+    font-family: var(--font-tecnica); font-size: 0.75rem; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.02em;
+    transition: background-color 0.25s, color 0.25s, transform 0.25s, box-shadow 0.25s;
+  }
+  .boton:hover { transform: translateY(-2px); }
+  .boton:active { transform: translateY(0) scale(0.97); }
+
+  .boton--rec { background: var(--color-rec); color: var(--color-papel); padding-block: 0.6rem; }
+  .boton--rec:hover, .boton--rec:focus-visible { background: var(--color-grafito); box-shadow: 0 10px 24px -12px var(--color-rec); }
+  #test .boton--rec:hover, #test .boton--rec:focus-visible,
+  .bloque--oscuro .boton--rec:hover, .bloque--oscuro .boton--rec:focus-visible { background: var(--color-niebla); color: var(--color-grafito); }
+
+  .boton--oscuro { background: var(--color-grafito); color: var(--color-niebla); }
+  .boton--oscuro:hover, .boton--oscuro:focus-visible { background: var(--color-rec); }
+
+  .boton--borde { border: 1px solid currentColor; }
+  .boton--borde:hover, .boton--borde:focus-visible { background: var(--color-grafito); color: var(--color-niebla); border-color: var(--color-grafito); }
+
+  .enlace {
+    background: linear-gradient(var(--color-rec), var(--color-rec)) left bottom / 0% 1px no-repeat;
+    transition: background-size 0.35s, color 0.2s;
+  }
+  .enlace:hover, .enlace:focus-visible { background-size: 100% 1px; color: var(--color-rec); }
+
+  /* ---------- Portada ---------- */
+  /* Cada línea del título es una "ventana": el texto sube desde abajo y se recorta */
+  .linea {
+    display: block;
+    overflow: clip;
+    padding-bottom: 0.08em; /* para que no se corten los rabos de la g o la p */
+  }
+  .linea-texto { display: inline-block; }
+
+  .click-gigante { font-size: clamp(7rem, 34vw, 30rem); color: color-mix(in srgb, var(--color-grafito) 92%, transparent); }
+  .click-letra { display: inline-block; }
+
+  .visor-esquina {
+    position: absolute; width: 1.75rem; height: 1.75rem;
+    border-color: var(--color-grafito); border-style: solid; border-width: 0;
+  }
+  .visor-esquina--1 { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+  .visor-esquina--2 { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+  .visor-esquina--3 { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+  .visor-esquina--4 { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+  .visor-centro {
+    position: absolute; left: 50%; top: 50%; width: 2.5rem; height: 2.5rem;
+    translate: -50% -50%;
+    border: 1.5px solid var(--color-rec); border-radius: 50%;
+    opacity: 0.8;
+  }
+  .visor-centro::after {
+    content: ""; position: absolute; inset: 45%;
+    border-radius: 50%; background: var(--color-rec);
+  }
+  .portada-flash { opacity: 0; visibility: hidden; }
