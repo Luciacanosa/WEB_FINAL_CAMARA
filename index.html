@@ -103,4 +103,64 @@
       </button>
     </div>
   </header>
+  <!-- Menú móvil (desplegable a pantalla completa) -->
+  <nav
+    id="menu"
+    class="menu fixed inset-0 z-40 flex flex-col bg-grafito px-6 pt-28 pb-10 text-niebla md:hidden"
+    aria-label="Menú móvil"
+  >
+    <ol
+      class="flex flex-col gap-1 font-titulo text-4xl font-bold tracking-tight"
+    >
+      <li class="overflow-clip">
+        <a class="menu-enlace" href="#analogica"
+          ><span class="font-tecnica text-sm text-rec">01</span> Analógica</a
+        >
+      </li>
+      <li class="overflow-clip">
+        <a class="menu-enlace" href="#desechable"
+          ><span class="font-tecnica text-sm text-rec">02</span> Desechable</a
+        >
+      </li>
+      <li class="overflow-clip">
+        <a class="menu-enlace" href="#instantanea"
+          ><span class="font-tecnica text-sm text-rec">03</span> Instantánea</a
+        >
+      </li>
+      <li class="overflow-clip">
+        <a class="menu-enlace" href="#reflex"
+          ><span class="font-tecnica text-sm text-rec">04</span> Réflex</a
+        >
+      </li>
+      <li class="overflow-clip">
+        <a class="menu-enlace" href="#mirrorless"
+          ><span class="font-tecnica text-sm text-rec">05</span> Mirrorless</a
+        >
+      </li>
+      <li class="overflow-clip">
+        <a class="menu-enlace" href="#movil"
+          ><span class="font-tecnica text-sm text-rec">06</span> Móvil</a
+        >
+      </li>
+      <li class="overflow-clip">
+        <a class="menu-enlace" href="#comparativa"
+          ><span class="font-tecnica text-sm text-rec">07</span> Comparativa</a
+        >
+      </li>
+      <li class="overflow-clip">
+        <a class="menu-enlace" href="#test"
+          ><span class="font-tecnica text-sm text-rec">08</span> ¿Qué cámara
+          eres?</a
+        >
+      </li>
+    </ol>
+    <div class="menu-pie mt-auto flex items-center justify-between">
+      <p class="font-tecnica text-xs uppercase text-acero">
+        f/2.8 · 1/250 · ISO 400
+      </p>
+      <button id="cerrar-menu" type="button" class="boton boton--borde">
+        Cerrar
+      </button>
+    </div>
+  </nav>
 </body>
