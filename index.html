@@ -65,7 +65,16 @@
       src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"
     ></script>
   </head>
-  <body>
+  <body class="bg-piedra font-texto text-grafito antialiased">
+    <!-- cursor personalizado -->
+    <div
+      class="cursor-index pointer-events-none fixed top-0 left-0 z-[9999] size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-rec bg-rec transition-[scale,background-color] duration-200 ease-in-out pointer-coarse:hidden"
+    ></div>
+
+    <!-- Barra de progreso de lectura (la hace crecer GSAP con el scroll) -->
+    <div class="barra-progreso" aria-hidden="true"></div>
+    <!-- ================= CABECERA ================= -->
+
     <header></header>
     <main></main>
     <footer></footer>
