@@ -131,6 +131,121 @@
         </button>
       </nav>
     </header>
+    <!-- ================= 01 · ANALÓGICA ================= -->
+    <article id="analogica" class="overflow-x-clip bg-niebla py-24 md:py-32">
+      <header
+        class="mx-auto flex max-w-7xl flex-wrap items-baseline justify-between gap-2 px-6 md:px-12"
+      >
+        <p class="font-tecnica text-sm text-rec">
+          01 <span class="text-acero">/ 06</span>
+        </p>
+        <h2 class="capitulo-titulo font-titulo text-2xl font-bold md:text-4xl">
+          Analógica de carrete
+        </h2>
+      </header>
+      <p
+        class="palabra-fondo mt-4 text-center font-titulo text-[11vw] leading-none font-bold whitespace-nowrap text-grafito/10 uppercase"
+        aria-hidden="true"
+      >
+        Analógica
+      </p>
+
+      <figure
+        class="capitulo-figura relative mx-auto -mt-10 w-[88vw] max-w-2xl md:-mt-24"
+      >
+        <model-viewer
+          src="modelos/analogica.glb"
+          alt="Modelo 3D de una cámara analógica de carrete"
+          class="aspect-[4/3] w-full"
+          camera-controls
+          auto-rotate
+          disable-zoom
+          shadow-intensity="1"
+          touch-action="pan-y"
+        >
+          <div slot="progress-bar" class="carga">
+            <span class="carga-barra"></span>
+          </div>
+        </model-viewer>
+        <span class="etiqueta top-[2%] left-[56%]">Rueda de velocidades</span>
+        <span class="etiqueta top-[14%] left-[2%]">Rebobinado</span>
+        <span class="etiqueta bottom-[6%] left-[44%]">Objetivo manual</span>
+      </figure>
+
+      <div
+        class="mx-auto mt-12 grid max-w-7xl grid-cols-1 gap-4 px-6 md:grid-cols-12 md:px-12"
+      >
+        <section class="aparecer rounded-3xl bg-papel p-6 md:col-span-5 md:p-8">
+          <h3 class="font-titulo text-lg font-bold text-rec">Qué es</h3>
+          <p class="mt-3 text-lg leading-relaxed">
+            Una cámara que no guarda la foto en una tarjeta, sino en un
+            <strong>carrete de película</strong>. La luz toca un material
+            químico y la imagen se queda ahí, escondida, hasta que la revelas.
+          </p>
+        </section>
+        <section
+          class="aparecer rounded-3xl bg-grafito p-6 text-niebla md:col-span-7 md:p-8"
+        >
+          <h3 class="font-titulo text-lg font-bold text-rec">Cómo funciona</h3>
+          <p class="mt-3 text-lg leading-relaxed">
+            Cada vez que disparas, giras la palanca y el carrete avanza un
+            fotograma. No hay pantalla ni botón de borrar: cuando se acaba, se
+            acabó.
+          </p>
+          <!-- Tira de carrete -->
+          <div
+            class="mt-6 overflow-clip rounded-lg bg-black py-3"
+            aria-hidden="true"
+          >
+            <div class="carrete-tira flex w-max gap-2 px-1">
+              <span class="h-12 w-[4.5rem] rounded bg-amber-800"></span
+              ><span class="h-12 w-[4.5rem] rounded bg-orange-700"></span
+              ><span class="h-12 w-[4.5rem] rounded bg-amber-600"></span
+              ><span class="h-12 w-[4.5rem] rounded bg-stone-600"></span>
+              <span class="h-12 w-[4.5rem] rounded bg-amber-800"></span
+              ><span class="h-12 w-[4.5rem] rounded bg-orange-700"></span
+              ><span class="h-12 w-[4.5rem] rounded bg-amber-600"></span
+              ><span class="h-12 w-[4.5rem] rounded bg-stone-600"></span>
+              <span class="h-12 w-[4.5rem] rounded bg-amber-800"></span
+              ><span class="h-12 w-[4.5rem] rounded bg-orange-700"></span
+              ><span class="h-12 w-[4.5rem] rounded bg-amber-600"></span
+              ><span class="h-12 w-[4.5rem] rounded bg-stone-600"></span>
+              <span class="h-12 w-[4.5rem] rounded bg-amber-800"></span
+              ><span class="h-12 w-[4.5rem] rounded bg-orange-700"></span
+              ><span class="h-12 w-[4.5rem] rounded bg-amber-600"></span
+              ><span class="h-12 w-[4.5rem] rounded bg-stone-600"></span>
+            </div>
+          </div>
+          <p
+            class="mt-5 flex items-baseline gap-3 font-tecnica text-xs uppercase text-acero"
+          >
+            Te quedan
+            <span
+              class="fotos-restantes font-titulo text-5xl font-bold text-rec"
+              >36</span
+            >
+            fotos
+          </p>
+        </section>
+        <figure class="aparecer rounded-3xl bg-papel p-3 md:col-span-7">
+          <img
+            src="img/fotos/analogica.jpg"
+            width="1200"
+            height="800"
+            loading="lazy"
+            class="w-full rounded-2xl"
+            alt="La escena fotografiada con una cámara analógica de carrete"
+          />
+          <figcaption class="p-3">
+            <span class="mb-1 block font-titulo text-lg font-bold text-rec"
+              >Cómo queda la foto</span
+            >
+            Grano, colores cálidos y alguna sorpresa. Hasta que no revelas, no
+            sabes qué ha salido.
+          </figcaption>
+        </figure>
+      </div>
+    </article>
 
     <header></header>
     <main></main>
