@@ -1,4 +1,4 @@
-/* ---------- 0 · PREPARAR: plugin y Lenis con un solo reloj ---------- */
+/*  0 · PREPARAR: plugin y Lenis con un solo reloj  */
 gsap.registerPlugin(ScrollTrigger);
 
 const lenis = new Lenis({ anchors: true }); // SIN autoRaf
@@ -14,7 +14,7 @@ const reducirMovimiento = window.matchMedia(
 // Pon true para ver los marcadores de start y end mientras trabajas
 const verMarcadores = false;
 
-/* ---------- 1 · LA INTRO DE LA PORTADA (timeline) ---------- */
+/*  1 · LA INTRO DE LA PORTADA (timeline)  */
 gsap.set(".cabecera, .portada", { autoAlpha: 1 });
 
 const intro = gsap.timeline({
@@ -44,7 +44,7 @@ intro
 
 if (reducirMovimiento) intro.progress(1); // directos al final
 
-/* ---------- 2 · MENÚ HAMBURGUESA, CURSOR Y MODO OSCURO ---------- */
+/*  2 · MENÚ HAMBURGUESA, CURSOR Y MODO OSCURO  */
 
 // menu hambuerguesa para el navbar
 // lógica del menu (simplemente el clik en un icono)
@@ -66,7 +66,7 @@ burger.addEventListener("keydown", function (e) {
   }
 });
 
-// ----- cursor personalizado (punto rojo) -----
+//  cursor personalizado (punto rojo)
 $(document).mousemove(function (e) {
   $(".cursor-index").css({ left: e.clientX + "px", top: e.clientY + "px" });
 });
@@ -90,10 +90,77 @@ $(document).on(
   },
 );
 
-// ----- modo claro / oscuro (se recuerda al volver a entrar) -----
+//modo claro / oscuro (se recuerda al volver a entrar)
 $("#btn-tema").on("click", function () {
   const oscuro = document.documentElement.classList.toggle("dark");
   try {
     localStorage.setItem("tema", oscuro ? "oscuro" : "claro");
   } catch (e) {}
 });
+
+if (!reducirMovimiento) {
+  /* 3.1 · La portada fija (pin + scrub): la cámara gira y CLICK se rompe */
+  const visorPortada = document.querySelector("#modelo-portada");
+
+  // Objeto "intermediario": GSAP no sabe animar la cámara de model-viewer,
+  // pero sí sabe animar números. Animamos estos dos números...
+  const camaraPortada = {
+    giro: -60, // ángulo horizontal en grados
+    distancia: 130, // distancia de la cámara en % (más = más lejos)
+  };
+
+  // ...y en cada cambio se los pasamos a la cámara del modelo
+  function moverCamaraPortada() {
+    visorPortada.cameraOrbit =
+      camaraPortada.giro + "deg 75deg " + camaraPortada.distancia + "%";
+  }
+
+  const portada = gsap.timeline({
+    scrollTrigger: {
+      trigger: ".portada",
+      start: "top top",
+      end: "+=140%",
+      pin: true,
+      scrub: 1,
+    },
+  });
+
+  portada
+    .to(
+      camaraPortada,
+      {
+        giro: 300, // de -60° a 300°: una vuelta completa
+        distancia: 105, // se acerca un poco
+        ease: "none",
+        onUpdate: moverCamaraPortada,
+      },
+      0,
+    )
+    .to(
+      ".click-letra",
+      {
+        yPercent: (i) => (i % 2 ? -30 : 30),
+        xPercent: (i) => (i - 2) * 35,
+        autoAlpha: 0.12,
+        ease: "none",
+      },
+      0,
+    )
+    .to(".visor", { scale: 0.9, ease: "none" }, 0)
+    .to(
+      ".portada-titulo, .portada-pie, .portada-datos",
+      { autoAlpha: 0, y: -40, ease: "none", duration: 0.4 },
+      0.35,
+    );
+
+  /* 3.8 · BARRA DE PROGRESO: scrub de toda la página  */
+  gsap.to(".barra-progreso", {
+    scaleX: 1,
+    ease: "none",
+    scrollTrigger: {
+      start: 0, // desde arriba del todo
+      end: "max", // hasta abajo del todo
+      scrub: 0.3,
+    },
+  });
+}

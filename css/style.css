@@ -1,3 +1,33 @@
+@layer theme, base, components, utilities;
+@layer base {
+  ::selection {
+    background: var(--color-rec);
+    color: var(--color-papel);
+  }
+
+  strong {
+    font-weight: 700;
+  }
+
+  /* Modo oscuro: cambiamos los colores del @theme y toda la web se invierte sola,
+       porque las clases de Tailwind (bg-piedra, text-grafito...) usan estas variables */
+  html.dark {
+    --color-piedra: #1c1c1b;
+    --color-niebla: #242423;
+    --color-papel: #2c2c2a;
+    --color-grafito: #f3f2ef;
+    --color-carbon: #d9d6cf;
+    --color-acero: #9c9992;
+  }
+
+  /* Evitar el parpadeo: si hay JavaScript, la cabecera y la portada
+       empiezan ocultas y GSAP las muestra al empezar la intro */
+  .js .cabecera,
+  .js .portada {
+    visibility: hidden;
+  }
+}
+
 @layer components {
   /* Cada línea del título es una "ventana": el texto sube desde abajo y se recorta */
   .linea {
@@ -19,4 +49,29 @@
     transform-origin: 0 50%;
     transform: scaleX(0);
   }
+}
+/* Punto rojo de REC */
+.rec-punto {
+  animation: parpadeo 1.6s step-end infinite;
+}
+
+/* pantalla de carga mínima: una línea que se va llenando */
+.carga {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8rem;
+  height: 2px;
+  background: var(--color-acero);
+  transform: translate(-50%, -50%);
+  transition: opacity 0.5s;
+}
+.carga-barra {
+  display: block;
+  width: 0%;
+  height: 100%;
+  background: var(--color-rec);
+}
+.carga.oculta {
+  opacity: 0;
 }
