@@ -74,6 +74,63 @@
     <!-- Barra de progreso de lectura (la hace crecer GSAP con el scroll) -->
     <div class="barra-progreso" aria-hidden="true"></div>
     <!-- ================= CABECERA ================= -->
+    <!-- Menú de navegación -->
+    <!-- Menú de navegación -->
+    <header
+      class="cabecera navbar fixed inset-x-3 top-3 z-40 flex items-center justify-between gap-4 rounded-full border border-white/70 bg-niebla/70 px-5 py-2 shadow-lg backdrop-blur-md md:inset-x-6 md:top-4 md:px-6"
+    >
+      <div class="logo">
+        <a href="#inicio" class="group flex items-center gap-2">
+          <img
+            src="img/favicon.svg"
+            alt="Logo de click."
+            width="64"
+            height="64"
+            class="h-8 w-auto transition-transform duration-300 group-hover:-rotate-12 group-focus-visible:-rotate-12"
+          />
+          <span class="font-titulo text-2xl leading-none font-bold"
+            >click<span class="text-rec">.</span></span
+          >
+        </a>
+      </div>
+
+      <!-- Icono hamburguesa -->
+      <div class="burger md:hidden">
+        <i
+          class="fas fa-bars p-2 text-xl text-grafito transition-colors hover:text-rec focus-visible:text-rec"
+          role="button"
+          tabindex="0"
+          aria-label="Abrir o cerrar el menú"
+        ></i>
+      </div>
+
+      <!-- Menú de navegación -->
+      <nav
+        class="nav-links menu absolute inset-x-0 top-full mt-2 hidden flex-col items-start rounded-3xl border border-white/70 bg-niebla px-6 py-4 font-tecnica text-sm uppercase shadow-lg md:static md:mt-0 md:flex md:flex-row md:items-center md:gap-6 md:rounded-none md:border-0 md:bg-transparent md:p-0 md:text-xs md:shadow-none [&.menu-show]:flex"
+        aria-label="Principal"
+      >
+        <a
+          href="#indice"
+          class="py-3 underline decoration-transparent decoration-2 underline-offset-4 transition hover:text-rec hover:decoration-current focus-visible:decoration-current md:py-0"
+          >Cámaras</a
+        >
+        <a
+          href="#comparativa"
+          class="py-3 underline decoration-transparent decoration-2 underline-offset-4 transition hover:text-rec hover:decoration-current focus-visible:decoration-current md:py-0"
+          >Comparativa</a
+        >
+
+        <!-- botón modo claro / oscuro -->
+        <button
+          id="btn-tema"
+          class="mt-2 rounded-full border border-grafito/30 px-4 py-2 font-tecnica text-xs whitespace-nowrap uppercase transition-colors hover:border-rec hover:text-rec md:mt-0"
+          aria-label="Cambiar modo claro u oscuro"
+        >
+          <span class="dark:hidden">☾ Oscuro</span>
+          <span class="hidden dark:inline">☀ Claro</span>
+        </button>
+      </nav>
+    </header>
 
     <header></header>
     <main></main>

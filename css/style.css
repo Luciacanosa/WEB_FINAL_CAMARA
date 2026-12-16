@@ -1,0 +1,22 @@
+@layer components {
+  /* Cada línea del título es una "ventana": el texto sube desde abajo y se recorta */
+  .linea {
+    display: block;
+    overflow: clip;
+    padding-bottom: 0.08em; /* para que no se corten los rabos de la g o la p */
+  }
+  .linea-texto {
+    display: inline-block;
+  }
+
+  /* Barra de progreso: fija arriba, por encima de la cabecera */
+  .barra-progreso {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    height: 4px;
+    background: var(--color-rec);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+  }
+}

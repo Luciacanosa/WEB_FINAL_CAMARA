@@ -44,6 +44,28 @@ intro
 
 if (reducirMovimiento) intro.progress(1); // directos al final
 
+/* ---------- 2 · MENÚ HAMBURGUESA, CURSOR Y MODO OSCURO ---------- */
+
+// menu hambuerguesa para el navbar
+// lógica del menu (simplemente el clik en un icono)
+// selección de elementos del html
+let burger = document.querySelector(".burger > i");
+let menu_opt = document.querySelector(".menu");
+// definimos evneto click sobre le botón del menú
+burger.addEventListener("click", function () {
+  burger.classList.toggle("fa-bars");
+  burger.classList.toggle("fa-times");
+  menu_opt.classList.toggle("menu-show");
+});
+
+// extra: que el icono del menú también funcione con el teclado (Enter o espacio)
+burger.addEventListener("keydown", function (e) {
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    burger.click();
+  }
+});
+
 // ----- cursor personalizado (punto rojo) -----
 $(document).mousemove(function (e) {
   $(".cursor-index").css({ left: e.clientX + "px", top: e.clientY + "px" });
@@ -67,3 +89,11 @@ $(document).on(
       .addClass("bg-rec");
   },
 );
+
+// ----- modo claro / oscuro (se recuerda al volver a entrar) -----
+$("#btn-tema").on("click", function () {
+  const oscuro = document.documentElement.classList.toggle("dark");
+  try {
+    localStorage.setItem("tema", oscuro ? "oscuro" : "claro");
+  } catch (e) {}
+});
