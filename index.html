@@ -3,45 +3,135 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>WEB CÁMARA FINAL</title>
+    <title>CLICK. · Seis cámaras, una misma foto</title>
+    <meta
+      name="description"
+      content="Scroll storytelling sobre los tipos de cámaras de fotos: analógica, desechable, instantánea, réflex, mirrorless y móvil."
+    />
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
 
-    <!-- jQuery -->
-    <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+    <!-- Evitar el parpadeo: si hay JavaScript, la cabecera y la portada empiezan ocultas -->
+    <script>
+      document.documentElement.classList.add("js");
+      // Si el usuario eligió el modo oscuro la última vez, lo aplicamos antes de pintar
+      try {
+        if (localStorage.getItem("tema") === "oscuro")
+          document.documentElement.classList.add("dark");
+      } catch (e) {}
+    </script>
 
-    <!-- AOS -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <!-- Tipografías: Seabass (Adobe Fonts) para títulos; los textos van en Helvetica -->
+    <link rel="stylesheet" href="https://use.typekit.net/rgr4hsg.css" />
 
-    <!-- Swiper -->
+    <!-- Iconos (Font Awesome): el icono del menú hamburguesa -->
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     />
 
-    <!-- Tailwind CSS v4 CDN -->
+    <!-- CSS de Lenis, ANTES de nuestro CSS -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/lenis@1.3.27/dist/lenis.css"
+    />
+
+    <!-- Nuestro CSS -->
+    <link rel="stylesheet" href="css/styles.css" />
+
+    <!-- Tailwind -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-
-    <!-- sistema de diseño con @theme + modo oscuro con la clase .dark -->
     <style type="text/tailwindcss">
+      /* El modo oscuro se activa con la clase .dark en <html> */
       @custom-variant dark (&:where(.dark, .dark *));
-      @theme {
-        @theme static {
-          --color-piedra: #e4e2dd;
-          --color-niebla: #f3f2ef;
-          --color-papel: #fbfaf7;
-          --color-grafito: #161616;
-          --color-carbon: #232323;
-          --color-acero: #85837e;
-          --color-rec: #ff4a1c;
-          --color-flash: #f4c21b;
 
-          --font-titulo: "Space Grotesk", system-ui, sans-serif;
-          --font-texto: "Inter", system-ui, sans-serif;
-          --font-tecnica: "JetBrains Mono", ui-monospace, monospace;
-        }
+      @theme static {
+        --color-piedra: #e4e2dd;
+        --color-niebla: #f3f2ef;
+        --color-papel: #fbfaf7;
+        --color-grafito: #161616;
+        --color-carbon: #232323;
+        --color-acero: #85837e;
+        --color-rec: #ff4a1c;
+
+        --font-titulo: "seabass-vf", Georgia, serif;
+        --font-texto: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        --font-tecnica: "Helvetica Neue", Helvetica, Arial, sans-serif;
       }
     </style>
+
+    <!-- model-viewer (modelos 3D) -->
+    <script
+      type="module"
+      src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"
+    ></script>
   </head>
-  <body>
+  <body class="bg-piedra font-texto text-grafito antialiased">
+    <!-- cursor personalizado -->
+    <div
+      class="cursor-index pointer-events-none fixed top-0 left-0 z-[9999] size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-rec bg-rec transition-[scale,background-color] duration-200 ease-in-out pointer-coarse:hidden"
+    ></div>
+
+    <!-- Barra de progreso de lectura (la hace crecer GSAP con el scroll) -->
+    <div class="barra-progreso" aria-hidden="true"></div>
+    <!-- ================= CABECERA ================= -->
+    <!-- Menú de navegación -->
+    <!-- Menú de navegación -->
+    <header
+      class="cabecera navbar fixed inset-x-3 top-3 z-40 flex items-center justify-between gap-4 rounded-full border border-white/70 bg-niebla/70 px-5 py-2 shadow-lg backdrop-blur-md md:inset-x-6 md:top-4 md:px-6"
+    >
+      <div class="logo">
+        <a href="#inicio" class="group flex items-center gap-2">
+          <img
+            src="img/favicon.svg"
+            alt="Logo de click."
+            width="64"
+            height="64"
+            class="h-8 w-auto transition-transform duration-300 group-hover:-rotate-12 group-focus-visible:-rotate-12"
+          />
+          <span class="font-titulo text-2xl leading-none font-bold"
+            >click<span class="text-rec">.</span></span
+          >
+        </a>
+      </div>
+
+      <!-- Icono hamburguesa -->
+      <div class="burger md:hidden">
+        <i
+          class="fas fa-bars p-2 text-xl text-grafito transition-colors hover:text-rec focus-visible:text-rec"
+          role="button"
+          tabindex="0"
+          aria-label="Abrir o cerrar el menú"
+        ></i>
+      </div>
+
+      <!-- Menú de navegación -->
+      <nav
+        class="nav-links menu absolute inset-x-0 top-full mt-2 hidden flex-col items-start rounded-3xl border border-white/70 bg-niebla px-6 py-4 font-tecnica text-sm uppercase shadow-lg md:static md:mt-0 md:flex md:flex-row md:items-center md:gap-6 md:rounded-none md:border-0 md:bg-transparent md:p-0 md:text-xs md:shadow-none [&.menu-show]:flex"
+        aria-label="Principal"
+      >
+        <a
+          href="#indice"
+          class="py-3 underline decoration-transparent decoration-2 underline-offset-4 transition hover:text-rec hover:decoration-current focus-visible:decoration-current md:py-0"
+          >Cámaras</a
+        >
+        <a
+          href="#comparativa"
+          class="py-3 underline decoration-transparent decoration-2 underline-offset-4 transition hover:text-rec hover:decoration-current focus-visible:decoration-current md:py-0"
+          >Comparativa</a
+        >
+
+        <!-- botón modo claro / oscuro -->
+        <button
+          id="btn-tema"
+          class="mt-2 rounded-full border border-grafito/30 px-4 py-2 font-tecnica text-xs whitespace-nowrap uppercase transition-colors hover:border-rec hover:text-rec md:mt-0"
+          aria-label="Cambiar modo claro u oscuro"
+        >
+          <span class="dark:hidden">☾ Oscuro</span>
+          <span class="hidden dark:inline">☀ Claro</span>
+        </button>
+      </nav>
+    </header>
+
     <header></header>
     <main></main>
     <!-- initial commit -->
@@ -54,3 +144,4 @@
   <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"></script>
   <script src="js/script.js"></script>
 </html>
+<body class=""></body>
