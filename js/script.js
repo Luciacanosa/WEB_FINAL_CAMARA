@@ -153,6 +153,91 @@ if (!reducirMovimiento) {
       0.35,
     );
 
+  /* 3.3 · El índice: el título y las tarjetas entran (toggleActions) */
+  gsap.from(".titulo-indice", {
+    yPercent: 40,
+    autoAlpha: 0,
+    duration: 1,
+    ease: "power3.out",
+    scrollTrigger: {
+      trigger: "#indice",
+      start: "top 75%",
+      toggleActions: "play none none reverse",
+    },
+  });
+
+  gsap.from(".tarjeta-indice", {
+    y: 70,
+    autoAlpha: 0,
+    rotation: () => gsap.utils.random(-4, 4),
+    duration: 0.8,
+    ease: "back.out(1.4)",
+    stagger: 0.08,
+    scrollTrigger: {
+      trigger: "#indice ol",
+      start: "top 85%",
+      toggleActions: "play none none reverse",
+    },
+  });
+
+  /* 3.4 · Cada modelo 3D entra flotando y luego sus etiquetas (una ScrollTrigger por elemento) */
+  gsap.utils.toArray(".capitulo-figura").forEach((figura) => {
+    const entrada = gsap.timeline({
+      scrollTrigger: {
+        trigger: figura,
+        start: "top 80%",
+        toggleActions: "play none none reverse",
+      },
+    });
+
+    entrada
+      .from(figura.querySelector("model-viewer"), {
+        y: 90,
+        rotation: -8,
+        scale: 0.9,
+        autoAlpha: 0,
+        duration: 1.1,
+        ease: "power3.out",
+      })
+      .from(
+        figura.querySelectorAll(".etiqueta"),
+        {
+          scale: 0.6,
+          autoAlpha: 0,
+          stagger: 0.12,
+          duration: 0.5,
+          ease: "back.out(2)",
+        },
+        "-=0.5",
+      );
+
+    // y flota un poco mientras cruza la pantalla (scrub)
+    gsap.to(figura.querySelector("model-viewer"), {
+      yPercent: -8,
+      ease: "none",
+      scrollTrigger: {
+        trigger: figura,
+        start: "top bottom",
+        end: "bottom top",
+        scrub: true,
+      },
+    });
+  });
+
+  gsap.utils.toArray(".capitulo-titulo").forEach((titulo) => {
+    gsap.from(titulo, {
+      x: 40,
+      autoAlpha: 0,
+      duration: 0.8,
+      ease: "power3.out",
+      scrollTrigger: {
+        trigger: titulo,
+        start: "top 85%",
+        toggleActions: "play none none reverse",
+      },
+    });
+  });
+
   /* 3.8 · BARRA DE PROGRESO: scrub de toda la página  */
   gsap.to(".barra-progreso", {
     scaleX: 1,

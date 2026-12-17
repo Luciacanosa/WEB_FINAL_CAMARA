@@ -75,3 +75,51 @@
 .carga.oculta {
   opacity: 0;
 }
+
+/* ---------- ANIMACIONES PROPIAS (@keyframes) ---------- */
+@keyframes flotar {
+  from {
+    transform: translateY(-12px);
+  }
+  to {
+    transform: translateY(12px);
+  }
+}
+
+@keyframes rodar {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes parpadeo {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- MOVIMIENTO REDUCIDO: todo quieto ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .js .comparativa {
+    overflow-x: auto;
+  }
+  .bloque-modelo,
+  .carrete-tira,
+  .rec-punto {
+    animation: none;
+  }
+  .tarjeta {
+    transition: none;
+  }
+}
