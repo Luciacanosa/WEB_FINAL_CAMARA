@@ -99,6 +99,57 @@ $("#btn-tema").on("click", function () {
 });
 /* ---------- 3 · ANIMACIONES CON EL SCROLL (solo si no se pide reducir el movimiento) ---------- */
 if (!reducirMovimiento) {
+  /* 3.3 · BLOQUE 3D: el modelo gira y se acerca con el scroll */
+  document.querySelectorAll(".bloque").forEach(function (bloque) {
+    const texto = bloque.querySelector(".bloque-texto");
+    const visor = bloque.querySelector("model-viewer");
+
+    // GSAP no sabe animar la cámara de model-viewer, pero sí números:
+    // animamos estos dos y se los pasamos a la cámara en cada cambio
+    const camara = {
+      giro: -60, // ángulo horizontal en grados
+      distancia: 220, // distancia de la cámara en % (más = más lejos)
+    };
+
+    function moverCamara() {
+      visor.cameraOrbit = camara.giro + "deg 75deg " + camara.distancia + "%";
+    }
+
+    // entrada: mientras el bloque sube por la pantalla, aparecen texto y modelo
+    const entrada = gsap.timeline({
+      scrollTrigger: {
+        trigger: bloque,
+        start: "top 80%",
+        end: "top 20%",
+        scrub: 1,
+      },
+    });
+    entrada
+      .from(texto, { y: 80, autoAlpha: 0 })
+      .from(visor, { scale: 0.6, autoAlpha: 0 }, 0); // ", 0" = a la vez que el texto
+
+    // giro y zoom: el bloque se queda fijo y el scroll mueve la cámara
+    const giro = gsap.timeline({
+      scrollTrigger: {
+        trigger: bloque,
+        start: "top top",
+        end: "+=150%", // dura 1,5 pantallas de scroll
+        pin: true,
+        scrub: 1,
+      },
+    });
+
+    giro
+      .to(camara, {
+        giro: 300, // de -60° a 300°: una vuelta completa
+        distancia: 100, // de 220 % a 100 %: zoom
+        ease: "none",
+        duration: 1,
+        onUpdate: moverCamara,
+      })
+      // en el último trozo, el texto se despide hacia arriba
+      .to(texto, { y: -40, autoAlpha: 0, duration: 0.2 }, 0.8);
+  });
   /* 3.4 · Cada modelo 3D entra flotando y luego sus etiquetas */
   gsap.utils.toArray(".capitulo-figura").forEach((figura) => {
     const entrada = gsap.timeline({
@@ -197,7 +248,21 @@ if (reducirMovimiento) {
     visor.setAttribute("camera-orbit", "-30deg 75deg 105%");
   });
 }
+/* ---------- 4.1 · MIRRORLESS: botones para comparar con la réflex ---------- */
+const fotoComparar = document.querySelector("#foto-comparar");
+const botonesComparar = document.querySelectorAll(".modo-comparar");
 
+botonesComparar.forEach(function (boton) {
+  boton.addEventListener("click", function () {
+    botonesComparar.forEach(function (otro) {
+      otro.setAttribute("aria-pressed", "false");
+    });
+    boton.setAttribute("aria-pressed", "true");
+
+    fotoComparar.src = boton.dataset.foto;
+    fotoComparar.alt = boton.dataset.alt;
+  });
+});
 /* ---------- 7 · Cuando termina de cargar todo, recalculamos posiciones ---------- */
 window.addEventListener("load", function () {
   ScrollTrigger.refresh();
