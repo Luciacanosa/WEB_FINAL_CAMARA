@@ -215,3 +215,25 @@ gsap.to(".barra-progreso", {
     scrub: 0.3,
   },
 });
+
+document.querySelectorAll("model-viewer").forEach(function (visor) {
+  const carga = visor.querySelector(".carga");
+  const barra = visor.querySelector(".carga-barra");
+
+  visor.addEventListener("progress", function (e) {
+    barra.style.width = e.detail.totalProgress * 100 + "%";
+  });
+  visor.addEventListener("load", function () {
+    carga.classList.add("oculta");
+    ScrollTrigger.refresh(); // el contenido que carga tarde puede descolocar los marcadores
+  });
+});
+
+/* Si el usuario pide menos movimiento: los modelos se quedan quietos
+   y se pueden girar con el ratón o el dedo. */
+if (reducirMovimiento) {
+  document.querySelectorAll("model-viewer").forEach(function (visor) {
+    visor.setAttribute("camera-controls", "");
+    visor.setAttribute("camera-orbit", "-30deg 75deg 105%");
+  });
+}
