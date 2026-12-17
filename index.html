@@ -131,6 +131,107 @@
         </button>
       </nav>
     </header>
+
+    <section
+      id="inicio"
+      class="portada relative flex h-svh min-h-[560px] flex-col overflow-clip"
+    >
+      <!-- Esquinas de visor -->
+      <div
+        class="visor pointer-events-none absolute inset-4 z-20 md:inset-8"
+        aria-hidden="true"
+      >
+        <span
+          class="visor-esquina absolute top-0 left-0 h-7 w-7 border-t-2 border-l-2 border-grafito"
+        ></span>
+        <span
+          class="visor-esquina absolute top-0 right-0 h-7 w-7 border-t-2 border-r-2 border-grafito"
+        ></span>
+        <span
+          class="visor-esquina absolute bottom-0 left-0 h-7 w-7 border-b-2 border-l-2 border-grafito"
+        ></span>
+        <span
+          class="visor-esquina absolute right-0 bottom-0 h-7 w-7 border-r-2 border-b-2 border-grafito"
+        ></span>
+      </div>
+
+      <!-- Palabra gigante detrás de la cámara -->
+      <p
+        class="pointer-events-none absolute inset-x-0 top-[17%] flex justify-center font-titulo text-[20vw] leading-none font-bold text-grafito/10 md:top-[10%]"
+        aria-hidden="true"
+      >
+        <span class="click-letra inline-block">C</span
+        ><span class="click-letra inline-block">L</span
+        ><span class="click-letra inline-block">I</span
+        ><span class="click-letra inline-block">C</span
+        ><span class="click-letra inline-block">K</span>
+      </p>
+
+      <!-- Modelo 3D con pantalla de carga propia -->
+      <div
+        class="portada-modelo absolute inset-x-0 top-[13%] bottom-[44%] z-10 md:top-[9%] md:bottom-[38%]"
+      >
+        <model-viewer
+          id="modelo-portada"
+          class="h-full w-full"
+          src="modelos/reflex.glb"
+          alt="Modelo 3D de una cámara de fotos"
+          camera-orbit="-60deg 75deg 130%"
+          max-camera-orbit="Infinity 180deg 300%"
+          interaction-prompt="none"
+          disable-zoom
+          disable-pan
+          touch-action="pan-y"
+          shadow-intensity="1"
+          environment-image="neutral"
+        >
+          <div slot="progress-bar" class="carga">
+            <span class="carga-barra"></span>
+          </div>
+        </model-viewer>
+      </div>
+
+      <!-- Datos técnicos -->
+      <ul
+        class="portada-datos absolute top-24 left-6 z-20 font-tecnica text-[11px] uppercase text-acero md:top-28 md:left-12"
+      >
+        <li>f/2.8</li>
+        <li>1/250 s</li>
+        <li>ISO 400</li>
+      </ul>
+      <p
+        class="portada-datos absolute top-24 right-6 z-20 text-right font-tecnica text-[11px] uppercase text-acero md:top-28 md:right-12"
+      >
+        6 cámaras<br />1 escena<br />0 excusas
+      </p>
+
+      <div
+        class="relative z-20 mx-auto mt-auto grid w-full max-w-7xl gap-5 px-6 pb-10 md:grid-cols-12 md:items-end md:px-12 md:pb-14"
+      >
+        <h1
+          class="portada-titulo font-titulo text-3xl leading-[1.05] font-bold md:col-span-8 md:text-5xl lg:text-6xl"
+        >
+          <span class="linea"
+            ><span class="linea-texto">Todas hacen click.</span></span
+          >
+          <span class="linea"
+            ><span class="linea-texto">Ninguna hace</span></span
+          >
+          <span class="linea"
+            ><span class="linea-texto">la misma foto.</span></span
+          >
+        </h1>
+        <div class="portada-pie flex flex-col gap-4 md:col-span-4 md:pb-2">
+          <p class="max-w-sm text-carbon md:text-lg">
+            Seis tipos de cámaras y una misma escena fotografiada con cada una.
+          </p>
+          <a href="#escena" class="boton boton-oscuro self-start"
+            >Baja para disparar ↓</a
+          >
+        </div>
+      </div>
+    </section>
+
     <!-- script cnd jquery -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>

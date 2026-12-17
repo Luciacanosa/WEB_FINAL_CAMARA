@@ -80,3 +80,103 @@ $("#btn-tema").on("click", function () {
     localStorage.setItem("tema", oscuro ? "oscuro" : "claro");
   } catch (e) {}
 });
+const visorPortada = document.querySelector("#modelo-portada");
+
+// Objeto "intermediario": GSAP no sabe animar la cámara de model-viewer,
+// pero sí sabe animar números. Animamos estos dos números...
+const camaraPortada = {
+  giro: -60, // ángulo horizontal en grados
+  distancia: 130, // distancia de la cámara en % (más = más lejos)
+};
+
+// ...y en cada cambio se los pasamos a la cámara del modelo
+function moverCamaraPortada() {
+  visorPortada.cameraOrbit =
+    camaraPortada.giro + "deg 75deg " + camaraPortada.distancia + "%";
+}
+
+const portada = gsap.timeline({
+  scrollTrigger: {
+    trigger: ".portada",
+    start: "top top",
+    end: "+=140%",
+    pin: true,
+    scrub: 1,
+  },
+});
+
+portada
+  .to(
+    camaraPortada,
+    {
+      giro: 300, // de -60° a 300°: una vuelta completa
+      distancia: 105, // se acerca un poco
+      ease: "none",
+      onUpdate: moverCamaraPortada,
+    },
+    0,
+  )
+  .to(
+    ".click-letra",
+    {
+      yPercent: (i) => (i % 2 ? -30 : 30),
+      xPercent: (i) => (i - 2) * 35,
+      autoAlpha: 0.12,
+      ease: "none",
+    },
+    0,
+  )
+  .to(".visor", { scale: 0.9, ease: "none" }, 0)
+  .to(
+    ".portada-titulo, .portada-pie, .portada-datos",
+    { autoAlpha: 0, y: -40, ease: "none", duration: 0.4 },
+    0.35,
+  );
+
+/* 3.2 · Las cifras cuentan desde 0 (once: true) */
+gsap.utils.toArray(".contador").forEach((contador) => {
+  const numero = { valor: 0 };
+
+  function pintar() {
+    contador.textContent = Math.round(numero.valor);
+  }
+
+  gsap.to(numero, {
+    valor: contador.dataset.valor,
+    duration: 1.6,
+    ease: "power2.out",
+    onUpdate: pintar,
+    scrollTrigger: {
+      trigger: contador,
+      start: "top 90%",
+      once: true,
+    },
+  });
+});
+
+/* 3.3 · El índice: el título y las tarjetas entran (toggleActions) */
+gsap.from(".titulo-indice", {
+  yPercent: 40,
+  autoAlpha: 0,
+  duration: 1,
+  ease: "power3.out",
+  scrollTrigger: {
+    trigger: "#indice",
+    start: "top 75%",
+    toggleActions: "play none none reverse",
+  },
+});
+
+gsap.from(".tarjeta-indice", {
+  y: 70,
+  autoAlpha: 0,
+  rotation: () => gsap.utils.random(-4, 4),
+  duration: 0.8,
+  ease: "back.out(1.4)",
+  stagger: 0.08,
+  scrollTrigger: {
+    trigger: "#indice ol",
+    start: "top 85%",
+    toggleActions: "play none none reverse",
+  },
+});
