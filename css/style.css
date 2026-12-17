@@ -158,3 +158,9 @@ model-viewer {
 .carga.oculta {
   opacity: 0;
 }
+
+@keyframes parpadeo {
+  50% {
+    opacity: 0.2;
+  }
+}

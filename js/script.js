@@ -180,3 +180,38 @@ gsap.from(".tarjeta-indice", {
     toggleActions: "play none none reverse",
   },
 });
+
+const pista = document.querySelector(".comparativa-pista");
+
+function recorrido() {
+  return pista.scrollWidth - window.innerWidth;
+}
+
+const horizontal = gsap.to(pista, {
+  x: function () {
+    return -recorrido();
+  },
+  ease: "none", // obligatorio para seguir el scroll de forma uniforme
+  scrollTrigger: {
+    trigger: "#comparativa",
+    start: "top top",
+    end: function () {
+      return "+=" + recorrido();
+    }, // tanto scroll vertical como recorrido horizontal
+    pin: true,
+    scrub: 1,
+    invalidateOnRefresh: true, // recalcular x al cambiar el tamaño de la ventana
+    markers: verMarcadores,
+  },
+});
+
+/* ---------- 3.8 · BARRA DE PROGRESO: scrub de toda la página ---------- */
+gsap.to(".barra-progreso", {
+  scaleX: 1,
+  ease: "none",
+  scrollTrigger: {
+    start: 0, // desde arriba del todo
+    end: "max", // hasta abajo del todo
+    scrub: 0.3,
+  },
+});
