@@ -1,4 +1,10 @@
-/*  0 · PREPARAR: plugin y Lenis con un solo reloj  */
+/* =========================================================
+   main.js · CLICK. Seis cámaras, una misma foto
+   GSAP + ScrollTrigger + Lenis
+   Docs: https://gsap.com/docs/v3/
+   ========================================================= */
+
+/* ---------- 0 · PREPARAR: plugin y Lenis con un solo reloj ---------- */
 gsap.registerPlugin(ScrollTrigger);
 
 const lenis = new Lenis({ anchors: true }); // SIN autoRaf
@@ -14,7 +20,7 @@ const reducirMovimiento = window.matchMedia(
 // Pon true para ver los marcadores de start y end mientras trabajas
 const verMarcadores = false;
 
-/*  1 · LA INTRO DE LA PORTADA (timeline)  */
+/* ---------- 1 · LA INTRO DE LA PORTADA (timeline) ---------- */
 gsap.set(".cabecera, .portada", { autoAlpha: 1 });
 
 const intro = gsap.timeline({
@@ -44,7 +50,7 @@ intro
 
 if (reducirMovimiento) intro.progress(1); // directos al final
 
-/*  2 · MENÚ HAMBURGUESA, CURSOR Y MODO OSCURO  */
+/* ---------- 2 · MENÚ HAMBURGUESA, CURSOR Y MODO OSCURO ---------- */
 
 // menu hambuerguesa para el navbar
 // lógica del menu (simplemente el clik en un icono)
@@ -66,7 +72,7 @@ burger.addEventListener("keydown", function (e) {
   }
 });
 
-//  cursor personalizado (punto rojo)
+// ----- cursor personalizado (punto rojo) -----
 $(document).mousemove(function (e) {
   $(".cursor-index").css({ left: e.clientX + "px", top: e.clientY + "px" });
 });
@@ -90,7 +96,7 @@ $(document).on(
   },
 );
 
-//modo claro / oscuro (se recuerda al volver a entrar)
+// ----- modo claro / oscuro (se recuerda al volver a entrar) -----
 $("#btn-tema").on("click", function () {
   const oscuro = document.documentElement.classList.toggle("dark");
   try {
@@ -98,6 +104,7 @@ $("#btn-tema").on("click", function () {
   } catch (e) {}
 });
 
+/* ---------- 3 · ANIMACIONES CON EL SCROLL (solo si no se pide reducir el movimiento) ---------- */
 if (!reducirMovimiento) {
   /* 3.1 · La portada fija (pin + scrub): la cámara gira y CLICK se rompe */
   const visorPortada = document.querySelector("#modelo-portada");
@@ -153,31 +160,25 @@ if (!reducirMovimiento) {
       0.35,
     );
 
-  /* 3.3 · El índice: el título y las tarjetas entran (toggleActions) */
-  gsap.from(".titulo-indice", {
-    yPercent: 40,
-    autoAlpha: 0,
-    duration: 1,
-    ease: "power3.out",
-    scrollTrigger: {
-      trigger: "#indice",
-      start: "top 75%",
-      toggleActions: "play none none reverse",
-    },
-  });
+  /* 3.2 · Las cifras cuentan desde 0 (once: true) */
+  gsap.utils.toArray(".contador").forEach((contador) => {
+    const numero = { valor: 0 };
 
-  gsap.from(".tarjeta-indice", {
-    y: 70,
-    autoAlpha: 0,
-    rotation: () => gsap.utils.random(-4, 4),
-    duration: 0.8,
-    ease: "back.out(1.4)",
-    stagger: 0.08,
-    scrollTrigger: {
-      trigger: "#indice ol",
-      start: "top 85%",
-      toggleActions: "play none none reverse",
-    },
+    function pintar() {
+      contador.textContent = Math.round(numero.valor);
+    }
+
+    gsap.to(numero, {
+      valor: contador.dataset.valor,
+      duration: 1.6,
+      ease: "power2.out",
+      onUpdate: pintar,
+      scrollTrigger: {
+        trigger: contador,
+        start: "top 90%",
+        once: true,
+      },
+    });
   });
 
   /* 3.3 · El índice: el título y las tarjetas entran (toggleActions) */
@@ -264,6 +265,25 @@ if (!reducirMovimiento) {
       },
     });
   });
+
+  /* 3.5 · Analógica: las fotos que te quedan bajan con el scroll */
+  const fotosRestantes = document.querySelector(".fotos-restantes");
+  const carrete = { fotos: 36 };
+
+  gsap.to(carrete, {
+    fotos: 1,
+    ease: "none",
+    onUpdate: () => {
+      fotosRestantes.textContent = Math.round(carrete.fotos);
+    },
+    scrollTrigger: {
+      trigger: "#analogica",
+      start: "top 60%",
+      end: "bottom 40%",
+      scrub: true,
+    },
+  });
+
   /* ---------- 3.6 · BLOQUE 3D: el modelo gira y se acerca con el scroll ---------- */
   document.querySelectorAll(".bloque").forEach(function (bloque) {
     const texto = bloque.querySelector(".bloque-texto");
@@ -318,7 +338,34 @@ if (!reducirMovimiento) {
       .to(texto, { y: -40, autoAlpha: 0, duration: 0.2 }, 0.8);
   });
 
-  /* 3.8 · BARRA DE PROGRESO: scrub de toda la página  */
+  /* ---------- 3.7 · COMPARATIVA HORIZONTAL: pin + scrub de lado ----------
+       Mientras bajas, la sección se queda fija y la pista se mueve hacia la izquierda
+       todo lo que mide de más. Los valores son funciones para recalcularse al redimensionar. */
+  const pista = document.querySelector(".comparativa-pista");
+
+  function recorrido() {
+    return pista.scrollWidth - window.innerWidth;
+  }
+
+  const horizontal = gsap.to(pista, {
+    x: function () {
+      return -recorrido();
+    },
+    ease: "none", // obligatorio para seguir el scroll de forma uniforme
+    scrollTrigger: {
+      trigger: "#comparativa",
+      start: "top top",
+      end: function () {
+        return "+=" + recorrido();
+      }, // tanto scroll vertical como recorrido horizontal
+      pin: true,
+      scrub: 1,
+      invalidateOnRefresh: true, // recalcular x al cambiar el tamaño de la ventana
+      markers: verMarcadores,
+    },
+  });
+
+  /* ---------- 3.8 · BARRA DE PROGRESO: scrub de toda la página ---------- */
   gsap.to(".barra-progreso", {
     scaleX: 1,
     ease: "none",
@@ -352,3 +399,40 @@ if (reducirMovimiento) {
     visor.setAttribute("camera-orbit", "-30deg 75deg 105%");
   });
 }
+
+/* ---------- 5 · MIRRORLESS: botones para comparar con la réflex ---------- */
+const fotoComparar = document.querySelector("#foto-comparar");
+const botonesComparar = document.querySelectorAll(".modo-comparar");
+
+botonesComparar.forEach(function (boton) {
+  boton.addEventListener("click", function () {
+    botonesComparar.forEach(function (otro) {
+      otro.setAttribute("aria-pressed", "false");
+    });
+    boton.setAttribute("aria-pressed", "true");
+
+    fotoComparar.src = boton.dataset.foto;
+    fotoComparar.alt = boton.dataset.alt;
+  });
+});
+
+/* ---------- 6 · MÓVIL: modos Normal / Retrato / Filtro ---------- */
+const fotoMovil = document.querySelector("#foto-movil");
+const botonesMovil = document.querySelectorAll(".modo-movil");
+
+botonesMovil.forEach(function (boton) {
+  boton.addEventListener("click", function () {
+    botonesMovil.forEach(function (otro) {
+      otro.setAttribute("aria-pressed", "false");
+    });
+    boton.setAttribute("aria-pressed", "true");
+
+    fotoMovil.src = boton.dataset.foto;
+    fotoMovil.alt = boton.dataset.alt;
+  });
+});
+
+/* ---------- 7 · Cuando termina de cargar todo, recalculamos posiciones ---------- */
+window.addEventListener("load", function () {
+  ScrollTrigger.refresh();
+});
