@@ -643,15 +643,16 @@
           Mirrorless
         </h2>
       </header>
-      <p
-        class="palabra-fondo mt-4 text-center font-titulo text-[11vw] leading-none font-bold whitespace-nowrap text-grafito/10 uppercase"
-        aria-hidden="true"
-      >
-        Mirrorless
-      </p>
 
       <!-- Bloque 3D: se queda fijo y, mientras bajas, el modelo da una vuelta y se acerca -->
-      <section class="bloque">
+      <section class="bloque relative isolate pt-[calc(5rem+9vw)] md:pt-8">
+        <!-- Palabra de fondo: va dentro del bloque para quedarse fija con la cámara -->
+        <p
+          class="palabra-fondo pointer-events-none absolute inset-x-0 top-16 -z-10 text-center font-titulo text-[9vw] leading-none font-bold whitespace-nowrap text-grafito/10 uppercase md:top-[8%]"
+          aria-hidden="true"
+        >
+          Mirrorless
+        </p>
         <div class="bloque-texto">
           <p class="bloque-numero font-titulo text-rec">3D</p>
           <h3
