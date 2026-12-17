@@ -757,6 +757,136 @@
         </section>
       </div>
     </article>
+    <!-- ================= 06 · MÓVIL ================= -->
+    <article id="movil" class="overflow-x-clip bg-piedra py-24 md:py-32">
+      <header
+        class="mx-auto flex max-w-7xl flex-wrap items-baseline justify-between gap-2 px-6 md:px-12"
+      >
+        <p class="font-tecnica text-sm text-rec">
+          06 <span class="text-acero">/ 06</span>
+        </p>
+        <h2 class="capitulo-titulo font-titulo text-2xl font-bold md:text-4xl">
+          Móvil
+        </h2>
+      </header>
+      <p
+        class="palabra-fondo mt-4 text-center font-titulo text-[11vw] leading-none font-bold whitespace-nowrap text-grafito/10 uppercase"
+        aria-hidden="true"
+      >
+        Móvil
+      </p>
+
+      <div
+        class="mx-auto mt-12 grid max-w-7xl grid-cols-1 items-center gap-4 px-6 md:grid-cols-12 md:px-12"
+      >
+        <figure
+          class="capitulo-figura relative mx-auto w-[46vw] max-w-56 md:col-span-4"
+        >
+          <model-viewer
+            src="modelos/movil.glb"
+            alt="Modelo 3D de un teléfono móvil visto por detrás"
+            class="aspect-[3/4] w-full"
+            camera-controls
+            auto-rotate
+            disable-zoom
+            shadow-intensity="1"
+            touch-action="pan-y"
+          >
+            <div slot="progress-bar" class="carga">
+              <span class="carga-barra"></span>
+            </div>
+          </model-viewer>
+          <span class="etiqueta top-[4%] left-[44%]">3 objetivos</span>
+          <span class="etiqueta top-[24%] left-[2%]">Sensor diminuto</span>
+        </figure>
+        <div class="grid gap-4 md:col-span-8">
+          <section class="aparecer rounded-3xl bg-papel p-6 md:p-8">
+            <h3 class="font-titulo text-lg font-bold text-rec">Qué es</h3>
+            <p class="mt-3 text-lg leading-relaxed">
+              La cámara que llevas siempre encima. Su sensor es diminuto, pero
+              lo compensa con muchísimo software.
+            </p>
+          </section>
+          <section
+            class="aparecer rounded-3xl bg-grafito p-6 text-niebla md:p-8"
+          >
+            <h3 class="font-titulo text-lg font-bold text-rec">
+              Cómo funciona
+            </h3>
+            <p class="mt-3 text-lg leading-relaxed">
+              Cuando pulsas, el móvil hace varias fotos en una fracción de
+              segundo y las mezcla para sacar detalle en las luces y en las
+              sombras. ¿El fondo desenfocado del modo retrato? También es
+              software.
+            </p>
+          </section>
+        </div>
+        <figure class="aparecer rounded-3xl bg-papel p-3 md:col-span-7">
+          <img
+            id="foto-movil"
+            src="img/movil-normal.jpg"
+            width="1200"
+            height="800"
+            loading="lazy"
+            class="w-full rounded-2xl"
+            alt="La escena fotografiada con el móvil en modo normal"
+          />
+          <figcaption class="p-3">
+            <span class="mb-1 block font-titulo text-lg font-bold text-rec"
+              >Cómo queda la foto</span
+            >
+            Colores muy vivos, todo nítido… y tres modos para jugar:
+            <span class="mt-3 flex flex-wrap gap-2">
+              <button
+                type="button"
+                class="modo-movil boton-modo"
+                aria-pressed="true"
+                data-foto="img/movil-normal.jpg"
+                data-alt="La escena fotografiada con el móvil en modo normal"
+              >
+                Normal
+              </button>
+              <button
+                type="button"
+                class="modo-movil boton-modo"
+                aria-pressed="false"
+                data-foto="img/movil-retrato.jpg"
+                data-alt="La escena con el móvil en modo retrato, con el fondo desenfocado"
+              >
+                Retrato
+              </button>
+              <button
+                type="button"
+                class="modo-movil boton-modo"
+                aria-pressed="false"
+                data-foto="img/movil-filtro.jpg"
+                data-alt="La escena con el móvil y un filtro"
+              >
+                Filtro
+              </button>
+            </span>
+          </figcaption>
+        </figure>
+        <section class="aparecer rounded-3xl bg-papel p-6 md:col-span-5 md:p-8">
+          <h3 class="font-titulo text-lg font-bold text-rec">Para quién es</h3>
+          <p class="mt-3 text-lg leading-relaxed">
+            Para todo el mundo. Como dicen los fotógrafos: la mejor cámara es la
+            que llevas encima.
+          </p>
+          <ul class="mt-5 flex flex-wrap gap-2 font-tecnica text-xs uppercase">
+            <li class="rounded-full border border-grafito/25 px-3 py-1">
+              2 a 4 objetivos
+            </li>
+            <li class="rounded-full border border-grafito/25 px-3 py-1">
+              Espera: 0 s
+            </li>
+            <li class="rounded-full border border-grafito/25 px-3 py-1">
+              Fotos: hasta llenar la nube
+            </li>
+          </ul>
+        </section>
+      </div>
+    </article>
 
     <footer></footer>
 
