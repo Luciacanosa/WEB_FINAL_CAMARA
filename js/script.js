@@ -97,3 +97,108 @@ $("#btn-tema").on("click", function () {
     localStorage.setItem("tema", oscuro ? "oscuro" : "claro");
   } catch (e) {}
 });
+/* ---------- 3 · ANIMACIONES CON EL SCROLL (solo si no se pide reducir el movimiento) ---------- */
+if (!reducirMovimiento) {
+  /* 3.4 · Cada modelo 3D entra flotando y luego sus etiquetas */
+  gsap.utils.toArray(".capitulo-figura").forEach((figura) => {
+    const entrada = gsap.timeline({
+      scrollTrigger: {
+        trigger: figura,
+        start: "top 80%",
+        toggleActions: "play none none reverse",
+      },
+    });
+
+    entrada
+      .from(figura.querySelector("model-viewer"), {
+        y: 90,
+        rotation: -8,
+        scale: 0.9,
+        autoAlpha: 0,
+        duration: 1.1,
+        ease: "power3.out",
+      })
+      .from(
+        figura.querySelectorAll(".etiqueta"),
+        {
+          scale: 0.6,
+          autoAlpha: 0,
+          stagger: 0.12,
+          duration: 0.5,
+          ease: "back.out(2)",
+        },
+        "-=0.5",
+      );
+
+    // y flota un poco mientras cruza la pantalla (scrub)
+    gsap.to(figura.querySelector("model-viewer"), {
+      yPercent: -8,
+      ease: "none",
+      scrollTrigger: {
+        trigger: figura,
+        start: "top bottom",
+        end: "bottom top",
+        scrub: true,
+      },
+    });
+  });
+
+  gsap.utils.toArray(".capitulo-titulo").forEach((titulo) => {
+    gsap.from(titulo, {
+      x: 40,
+      autoAlpha: 0,
+      duration: 0.8,
+      ease: "power3.out",
+      scrollTrigger: {
+        trigger: titulo,
+        start: "top 85%",
+        toggleActions: "play none none reverse",
+      },
+    });
+  });
+
+  /* 3.5 · Analógica: las fotos que te quedan bajan con el scroll */
+  const fotosRestantes = document.querySelector(".fotos-restantes");
+  const carrete = { fotos: 36 };
+
+  gsap.to(carrete, {
+    fotos: 1,
+    ease: "none",
+    onUpdate: () => {
+      fotosRestantes.textContent = Math.round(carrete.fotos);
+    },
+    scrollTrigger: {
+      trigger: "#analogica",
+      start: "top 60%",
+      end: "bottom 40%",
+      scrub: true,
+    },
+  });
+}
+
+/* ---------- 4 · PANTALLA DE CARGA DE CADA MODELO ---------- */
+document.querySelectorAll("model-viewer").forEach(function (visor) {
+  const carga = visor.querySelector(".carga");
+  const barra = visor.querySelector(".carga-barra");
+
+  visor.addEventListener("progress", function (e) {
+    barra.style.width = e.detail.totalProgress * 100 + "%";
+  });
+  visor.addEventListener("load", function () {
+    carga.classList.add("oculta");
+    ScrollTrigger.refresh();
+  });
+});
+
+/* Si el usuario pide menos movimiento: los modelos se quedan quietos */
+if (reducirMovimiento) {
+  document.querySelectorAll("model-viewer").forEach(function (visor) {
+    visor.setAttribute("camera-controls", "");
+    visor.setAttribute("camera-orbit", "-30deg 75deg 105%");
+  });
+}
+
+/* ---------- 7 · Cuando termina de cargar todo, recalculamos posiciones ---------- */
+window.addEventListener("load", function () {
+  ScrollTrigger.refresh();
+});
