@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -36,7 +36,7 @@
     />
 
     <!-- Nuestro CSS -->
-    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/style.css" />
 
     <!-- Tailwind -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
@@ -73,8 +73,8 @@
 
     <!-- Barra de progreso de lectura (la hace crecer GSAP con el scroll) -->
     <div class="barra-progreso" aria-hidden="true"></div>
+
     <!-- ================= CABECERA ================= -->
-    <!-- Menú de navegación -->
     <!-- Menú de navegación -->
     <header
       class="cabecera navbar fixed inset-x-3 top-3 z-40 flex items-center justify-between gap-4 rounded-full border border-white/70 bg-niebla/70 px-5 py-2 shadow-lg backdrop-blur-md md:inset-x-6 md:top-4 md:px-6"
@@ -132,15 +132,681 @@
       </nav>
     </header>
 
-    <header></header>
-    <main></main>
-    <footer></footer>
-  </body>
+    <section
+      id="inicio"
+      class="portada relative flex h-svh min-h-[560px] flex-col overflow-clip"
+    >
+      <!-- Esquinas de visor -->
+      <div
+        class="visor pointer-events-none absolute inset-4 z-20 md:inset-8"
+        aria-hidden="true"
+      >
+        <span
+          class="visor-esquina absolute top-0 left-0 h-7 w-7 border-t-2 border-l-2 border-grafito"
+        ></span>
+        <span
+          class="visor-esquina absolute top-0 right-0 h-7 w-7 border-t-2 border-r-2 border-grafito"
+        ></span>
+        <span
+          class="visor-esquina absolute bottom-0 left-0 h-7 w-7 border-b-2 border-l-2 border-grafito"
+        ></span>
+        <span
+          class="visor-esquina absolute right-0 bottom-0 h-7 w-7 border-r-2 border-b-2 border-grafito"
+        ></span>
+      </div>
 
-  <!-- Scripts -->
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"></script>
-  <script src="js/script.js"></script>
+      <!-- Palabra gigante detrás de la cámara -->
+      <p
+        class="pointer-events-none absolute inset-x-0 top-[17%] flex justify-center font-titulo text-[20vw] leading-none font-bold text-grafito/10 md:top-[10%]"
+        aria-hidden="true"
+      >
+        <span class="click-letra inline-block">C</span
+        ><span class="click-letra inline-block">L</span
+        ><span class="click-letra inline-block">I</span
+        ><span class="click-letra inline-block">C</span
+        ><span class="click-letra inline-block">K</span>
+      </p>
+
+      <!-- Modelo 3D con pantalla de carga propia -->
+      <div
+        class="portada-modelo absolute inset-x-0 top-[13%] bottom-[44%] z-10 md:top-[9%] md:bottom-[38%]"
+      >
+        <model-viewer
+          id="modelo-portada"
+          class="h-full w-full"
+          src="modelos/reflex.glb"
+          alt="Modelo 3D de una cámara de fotos"
+          camera-orbit="-60deg 75deg 130%"
+          max-camera-orbit="Infinity 180deg 300%"
+          interaction-prompt="none"
+          disable-zoom
+          disable-pan
+          touch-action="pan-y"
+          shadow-intensity="1"
+          environment-image="neutral"
+        >
+          <div slot="progress-bar" class="carga">
+            <span class="carga-barra"></span>
+          </div>
+        </model-viewer>
+      </div>
+
+      <!-- Datos técnicos -->
+      <ul
+        class="portada-datos absolute top-24 left-6 z-20 font-tecnica text-[11px] uppercase text-acero md:top-28 md:left-12"
+      >
+        <li>f/2.8</li>
+        <li>1/250 s</li>
+        <li>ISO 400</li>
+      </ul>
+      <p
+        class="portada-datos absolute top-24 right-6 z-20 text-right font-tecnica text-[11px] uppercase text-acero md:top-28 md:right-12"
+      >
+        6 cámaras<br />1 escena<br />0 excusas
+      </p>
+
+      <div
+        class="relative z-20 mx-auto mt-auto grid w-full max-w-7xl gap-5 px-6 pb-10 md:grid-cols-12 md:items-end md:px-12 md:pb-14"
+      >
+        <h1
+          class="portada-titulo font-titulo text-3xl leading-[1.05] font-bold md:col-span-8 md:text-5xl lg:text-6xl"
+        >
+          <span class="linea"
+            ><span class="linea-texto">Todas hacen click.</span></span
+          >
+          <span class="linea"
+            ><span class="linea-texto">Ninguna hace</span></span
+          >
+          <span class="linea"
+            ><span class="linea-texto">la misma foto.</span></span
+          >
+        </h1>
+        <div class="portada-pie flex flex-col gap-4 md:col-span-4 md:pb-2">
+          <p class="max-w-sm text-carbon md:text-lg">
+            Seis tipos de cámaras y una misma escena fotografiada con cada una.
+          </p>
+          <a href="#escena" class="boton boton-oscuro self-start"
+            >Baja para disparar ↓</a
+          >
+        </div>
+      </div>
+    </section>
+    <section id="escena" class="bg-papel px-6 py-24 md:px-12 md:py-36">
+      <div
+        class="mx-auto grid max-w-7xl grid-cols-1 gap-12 md:grid-cols-12 md:gap-8"
+      >
+        <div class="md:col-span-5">
+          <p class="font-tecnica text-xs uppercase text-acero">
+            ● El experimento
+          </p>
+          <h2
+            class="mt-4 font-titulo text-4xl leading-[1.05] font-bold md:text-5xl"
+          >
+            Una escena.<br />Seis cámaras.
+          </h2>
+          <p class="mt-6 max-w-md text-lg leading-relaxed text-carbon">
+            Hemos hecho la misma foto con seis tipos de cámaras. Así no te
+            contamos solo cómo funciona cada una:
+            <strong>ves lo que hace</strong>.
+          </p>
+          <dl
+            class="mt-10 grid grid-cols-3 gap-4 border-t border-grafito/15 pt-6"
+          >
+            <div>
+              <dt class="font-tecnica text-[11px] uppercase text-acero">
+                Fotos por carrete
+              </dt>
+              <dd
+                class="contador font-titulo text-5xl font-bold"
+                data-valor="36"
+              >
+                36
+              </dd>
+            </div>
+            <div>
+              <dt class="font-tecnica text-[11px] uppercase text-acero">
+                Por cartucho instantáneo
+              </dt>
+              <dd
+                class="contador font-titulo text-5xl font-bold"
+                data-valor="10"
+              >
+                10
+              </dd>
+            </div>
+            <div>
+              <dt class="font-tecnica text-[11px] uppercase text-acero">
+                En tu móvil
+              </dt>
+              <dd class="font-titulo text-5xl font-bold">∞</dd>
+            </div>
+          </dl>
+        </div>
+        <figure class="md:col-span-7">
+          <img
+            src="img/fotos/mirrorless.jpg"
+            width="1200"
+            height="900"
+            loading="lazy"
+            class="w-full rounded-[2rem]"
+            alt="La escena que hemos fotografiado con las seis cámaras"
+          />
+          <figcaption
+            class="mt-3 font-tecnica text-[11px] uppercase text-acero"
+          >
+            La escena, sin cámara de por medio
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="indice" class="px-6 py-24 md:px-12 md:py-32">
+      <div class="mx-auto max-w-7xl">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <h2
+            class="titulo-indice font-titulo text-6xl leading-none font-bold md:text-9xl"
+          >
+            Índice
+          </h2>
+          <p class="max-w-xs font-tecnica text-xs uppercase text-acero">
+            Seis cámaras. Elige una o sigue bajando y te las presentamos en
+            orden.
+          </p>
+        </div>
+
+        <ol class="mt-12 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
+          <li class="tarjeta-indice">
+            <a
+              href="#analogica"
+              class="tarjeta group flex h-full min-w-0 flex-col gap-1 rounded-3xl bg-niebla p-4 hover:bg-rec focus-visible:bg-rec"
+            >
+              <span
+                class="font-tecnica text-xs text-acero group-hover:text-papel group-focus-visible:text-papel"
+                >01</span
+              >
+              <img
+                src="img/camaras/analogica.webp"
+                alt=""
+                class="my-2 aspect-[4/3] w-full object-contain drop-shadow-xl"
+              />
+              <span
+                class="font-titulo text-base font-bold break-words group-hover:text-papel group-focus-visible:text-papel md:text-xl lg:text-base xl:text-lg"
+                >Analógica</span
+              >
+              <span
+                class="text-sm text-acero group-hover:text-papel group-focus-visible:text-papel"
+                >36 fotos y a esperar</span
+              >
+            </a>
+          </li>
+          <li class="tarjeta-indice">
+            <a
+              href="#desechable"
+              class="tarjeta group flex h-full min-w-0 flex-col gap-1 rounded-3xl bg-niebla p-4 hover:bg-rec focus-visible:bg-rec"
+            >
+              <span
+                class="font-tecnica text-xs text-acero group-hover:text-papel group-focus-visible:text-papel"
+                >02</span
+              >
+              <img
+                src="img/camaras/desechable.webp"
+                alt=""
+                class="my-2 aspect-[4/3] w-full object-contain drop-shadow-xl"
+              />
+              <span
+                class="font-titulo text-base font-bold break-words group-hover:text-papel group-focus-visible:text-papel md:text-xl lg:text-base xl:text-lg"
+                >Desechable</span
+              >
+              <span
+                class="text-sm text-acero group-hover:text-papel group-focus-visible:text-papel"
+                >La reina de las bodas</span
+              >
+            </a>
+          </li>
+          <li class="tarjeta-indice">
+            <a
+              href="#instantanea"
+              class="tarjeta group flex h-full min-w-0 flex-col gap-1 rounded-3xl bg-niebla p-4 hover:bg-rec focus-visible:bg-rec"
+            >
+              <span
+                class="font-tecnica text-xs text-acero group-hover:text-papel group-focus-visible:text-papel"
+                >03</span
+              >
+              <img
+                src="img/camaras/instantanea.webp"
+                alt=""
+                class="my-2 aspect-[4/3] w-full object-contain drop-shadow-xl"
+              />
+              <span
+                class="font-titulo text-base font-bold break-words group-hover:text-papel group-focus-visible:text-papel md:text-xl lg:text-base xl:text-lg"
+                >Instantánea</span
+              >
+              <span
+                class="text-sm text-acero group-hover:text-papel group-focus-visible:text-papel"
+                >La foto sale sola</span
+              >
+            </a>
+          </li>
+          <li class="tarjeta-indice">
+            <a
+              href="#reflex"
+              class="tarjeta group flex h-full min-w-0 flex-col gap-1 rounded-3xl bg-niebla p-4 hover:bg-rec focus-visible:bg-rec"
+            >
+              <span
+                class="font-tecnica text-xs text-acero group-hover:text-papel group-focus-visible:text-papel"
+                >04</span
+              >
+              <img
+                src="img/camaras/reflex.webp"
+                alt=""
+                class="my-2 aspect-[4/3] w-full object-contain drop-shadow-xl"
+              />
+              <span
+                class="font-titulo text-base font-bold break-words group-hover:text-papel group-focus-visible:text-papel md:text-xl lg:text-base xl:text-lg"
+                >Réflex</span
+              >
+              <span
+                class="text-sm text-acero group-hover:text-papel group-focus-visible:text-papel"
+                >Un espejo y un clac</span
+              >
+            </a>
+          </li>
+          <li class="tarjeta-indice">
+            <a
+              href="#mirrorless"
+              class="tarjeta group flex h-full min-w-0 flex-col gap-1 rounded-3xl bg-niebla p-4 hover:bg-rec focus-visible:bg-rec"
+            >
+              <span
+                class="font-tecnica text-xs text-acero group-hover:text-papel group-focus-visible:text-papel"
+                >05</span
+              >
+              <img
+                src="img/camaras/mirrorless.webp"
+                alt=""
+                class="my-2 aspect-[4/3] w-full object-contain drop-shadow-xl"
+              />
+              <span
+                class="font-titulo text-base font-bold break-words group-hover:text-papel group-focus-visible:text-papel md:text-xl lg:text-base xl:text-lg"
+                >Mirrorless</span
+              >
+              <span
+                class="text-sm text-acero group-hover:text-papel group-focus-visible:text-papel"
+                >Réflex sin espejo</span
+              >
+            </a>
+          </li>
+          <li class="tarjeta-indice">
+            <a
+              href="#movil"
+              class="tarjeta group flex h-full min-w-0 flex-col gap-1 rounded-3xl bg-niebla p-4 hover:bg-rec focus-visible:bg-rec"
+            >
+              <span
+                class="font-tecnica text-xs text-acero group-hover:text-papel group-focus-visible:text-papel"
+                >06</span
+              >
+              <img
+                src="img/camaras/movil.webp"
+                alt=""
+                class="my-2 aspect-[4/3] w-full object-contain drop-shadow-xl"
+              />
+              <span
+                class="font-titulo text-base font-bold break-words group-hover:text-papel group-focus-visible:text-papel md:text-xl lg:text-base xl:text-lg"
+                >Móvil</span
+              >
+              <span
+                class="text-sm text-acero group-hover:text-papel group-focus-visible:text-papel"
+                >La que siempre llevas</span
+              >
+            </a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section
+      id="comparativa"
+      class="comparativa h-[100svh]"
+      aria-label="Comparativa de las seis cámaras"
+    >
+      <div class="comparativa-pista">
+        <article class="panel bg-niebla">
+          <p class="font-tecnica text-xs uppercase text-acero">● Cara a cara</p>
+          <h2
+            class="mt-4 font-titulo text-5xl leading-[1.05] font-bold md:text-8xl"
+          >
+            Las seis,<br />en fila.
+          </h2>
+          <p class="panel-texto">
+            Del 1 al 5, sin manías. Sigue bajando y pasan por delante →
+          </p>
+        </article>
+        <article class="panel bg-piedra">
+          <div class="grid items-center gap-6 md:grid-cols-2 md:gap-12">
+            <img
+              src="img/fotos/analogica.jpg"
+              width="1200"
+              height="800"
+              alt="La escena fotografiada con una cámara analógica"
+              class="aspect-[3/2] w-full rounded-2xl object-cover shadow-xl"
+            />
+            <div>
+              <p class="panel-numero font-titulo font-bold text-rec">01</p>
+              <h3 class="panel-texto font-titulo font-bold">Analógica</h3>
+              <dl
+                class="mt-6 max-w-md space-y-3 font-tecnica text-xs uppercase"
+              >
+                <div class="flex items-center gap-3">
+                  <dt class="w-28 opacity-70">Calidad</dt>
+                  <dd class="h-2 flex-1 rounded-full bg-current/15">
+                    <span class="block h-full rounded-full bg-rec w-4/5"></span>
+                  </dd>
+                </div>
+                <div class="flex items-center gap-3">
+                  <dt class="w-28 opacity-70">Inmediatez</dt>
+                  <dd class="h-2 flex-1 rounded-full bg-current/15">
+                    <span class="block h-full rounded-full bg-rec w-1/5"></span>
+                  </dd>
+                </div>
+                <div class="flex items-center gap-3">
+                  <dt class="w-28 opacity-70">Ligereza</dt>
+                  <dd class="h-2 flex-1 rounded-full bg-current/15">
+                    <span class="block h-full rounded-full bg-rec w-3/5"></span>
+                  </dd>
+                </div>
+                <div class="flex items-center gap-3">
+                  <dt class="w-28 opacity-70">Postureo</dt>
+                  <dd class="h-2 flex-1 rounded-full bg-current/15">
+                    <span
+                      class="block h-full rounded-full bg-rec w-full"
+                    ></span>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </article>
+        <article class="panel bg-niebla">
+          <div class="grid items-center gap-6 md:grid-cols-2 md:gap-12">
+            <img
+              src="img/fotos/desechable.jpg"
+              width="1200"
+              height="800"
+              alt="La escena fotografiada con una desechable"
+              class="aspect-[3/2] w-full rounded-2xl object-cover shadow-xl"
+            />
+            <div>
+              <p class="panel-numero font-titulo font-bold text-rec">02</p>
+              <h3 class="panel-texto font-titulo font-bold">Desechable</h3>
+              <dl
+                class="mt-6 max-w-md space-y-3 font-tecnica text-xs uppercase"
+              >
+                <div class="flex items-center gap-3">
+                  <dt class="w-28 opacity-70">Calidad</dt>
+                  <dd class="h-2 flex-1 rounded-full bg-current/15">
+                    <span class="block h-full rounded-full bg-rec w-2/5"></span>
+                  </dd>
+                </div>
+                <div class="flex items-center gap-3">
+                  <dt class="w-28 opacity-70">Inmediatez</dt>
+                  <dd class="h-2 flex-1 rounded-full bg-current/15">
+                    <span class="block h-full rounded-full bg-rec w-1/5"></span>
+                  </dd>
+                </div>
+                <div class="flex items-center gap-3">
+                  <dt class="w-28 opacity-70">Ligereza</dt>
+                  <dd class="h-2 flex-1 rounded-full bg-current/15">
+                    <span
+                      class="block h-full rounded-full bg-rec w-full"
+                    ></span>
+                  </dd>
+                </div>
+                <div class="flex items-center gap-3">
+                  <dt class="w-28 opacity-70">Postureo</dt>
+                  <dd class="h-2 flex-1 rounded-full bg-current/15">
+                    <span class="block h-full rounded-full bg-rec w-4/5"></span>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </article>
+        <article class="panel bg-rec text-papel">
+          <div class="grid items-center gap-6 md:grid-cols-2 md:gap-12">
+            <img
+              src="img/fotos/instantanea.jpg"
+              width="1200"
+              height="800"
+              alt="La escena fotografiada con una instantánea"
+              class="aspect-[3/2] w-full rounded-2xl object-cover shadow-xl"
+            />
+            <div>
+              <p class="panel-numero font-titulo font-bold text-grafito">03</p>
+              <h3 class="panel-texto font-titulo font-bold">Instantánea</h3>
+              <dl
+                class="mt-6 max-w-md space-y-3 font-tecnica text-xs uppercase"
+              >
+                <div class="flex items-center gap-3">
+                  <dt class="w-28 opacity-70">Calidad</dt>
+                  <dd class="h-2 flex-1 rounded-full bg-current/15">
+                    <span
+                      class="block h-full rounded-full bg-grafito w-2/5"
+                    ></span>
+                  </dd>
+                </div>
+                <div class="flex items-center gap-3">
+                  <dt class="w-28 opacity-70">Inmediatez</dt>
+                  <dd class="h-2 flex-1 rounded-full bg-current/15">
+                    <span
+                      class="block h-full rounded-full bg-grafito w-4/5"
+                    ></span>
+                  </dd>
+                </div>
+                <div class="flex items-center gap-3">
+                  <dt class="w-28 opacity-70">Ligereza</dt>
+                  <dd class="h-2 flex-1 rounded-full bg-current/15">
+                    <span
+                      class="block h-full rounded-full bg-grafito w-2/5"
+                    ></span>
+                  </dd>
+                </div>
+                <div class="flex items-center gap-3">
+                  <dt class="w-28 opacity-70">Postureo</dt>
+                  <dd class="h-2 flex-1 rounded-full bg-current/15">
+                    <span
+                      class="block h-full rounded-full bg-grafito w-full"
+                    ></span>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </article>
+        <article class="panel bg-grafito text-niebla">
+          <div class="grid items-center gap-6 md:grid-cols-2 md:gap-12">
+            <img
+              src="img/fotos/reflex.jpg"
+              width="1200"
+              height="800"
+              alt="La escena fotografiada con una réflex"
+              class="aspect-[3/2] w-full rounded-2xl object-cover shadow-xl"
+            />
+            <div>
+              <p class="panel-numero font-titulo font-bold text-rec">04</p>
+              <h3 class="panel-texto font-titulo font-bold">Réflex</h3>
+              <dl
+                class="mt-6 max-w-md space-y-3 font-tecnica text-xs uppercase"
+              >
+                <div class="flex items-center gap-3">
+                  <dt class="w-28 opacity-70">Calidad</dt>
+                  <dd class="h-2 flex-1 rounded-full bg-current/15">
+                    <span
+                      class="block h-full rounded-full bg-rec w-full"
+                    ></span>
+                  </dd>
+                </div>
+                <div class="flex items-center gap-3">
+                  <dt class="w-28 opacity-70">Inmediatez</dt>
+                  <dd class="h-2 flex-1 rounded-full bg-current/15">
+                    <span class="block h-full rounded-full bg-rec w-4/5"></span>
+                  </dd>
+                </div>
+                <div class="flex items-center gap-3">
+                  <dt class="w-28 opacity-70">Ligereza</dt>
+                  <dd class="h-2 flex-1 rounded-full bg-current/15">
+                    <span class="block h-full rounded-full bg-rec w-1/5"></span>
+                  </dd>
+                </div>
+                <div class="flex items-center gap-3">
+                  <dt class="w-28 opacity-70">Postureo</dt>
+                  <dd class="h-2 flex-1 rounded-full bg-current/15">
+                    <span class="block h-full rounded-full bg-rec w-3/5"></span>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </article>
+        <article class="panel bg-piedra">
+          <div class="grid items-center gap-6 md:grid-cols-2 md:gap-12">
+            <img
+              src="img/fotos/mirrorless.jpg"
+              width="1200"
+              height="800"
+              alt="La escena fotografiada con una mirrorless"
+              class="aspect-[3/2] w-full rounded-2xl object-cover shadow-xl"
+            />
+            <div>
+              <p class="panel-numero font-titulo font-bold text-rec">05</p>
+              <h3 class="panel-texto font-titulo font-bold">Mirrorless</h3>
+              <dl
+                class="mt-6 max-w-md space-y-3 font-tecnica text-xs uppercase"
+              >
+                <div class="flex items-center gap-3">
+                  <dt class="w-28 opacity-70">Calidad</dt>
+                  <dd class="h-2 flex-1 rounded-full bg-current/15">
+                    <span
+                      class="block h-full rounded-full bg-rec w-full"
+                    ></span>
+                  </dd>
+                </div>
+                <div class="flex items-center gap-3">
+                  <dt class="w-28 opacity-70">Inmediatez</dt>
+                  <dd class="h-2 flex-1 rounded-full bg-current/15">
+                    <span class="block h-full rounded-full bg-rec w-4/5"></span>
+                  </dd>
+                </div>
+                <div class="flex items-center gap-3">
+                  <dt class="w-28 opacity-70">Ligereza</dt>
+                  <dd class="h-2 flex-1 rounded-full bg-current/15">
+                    <span class="block h-full rounded-full bg-rec w-3/5"></span>
+                  </dd>
+                </div>
+                <div class="flex items-center gap-3">
+                  <dt class="w-28 opacity-70">Postureo</dt>
+                  <dd class="h-2 flex-1 rounded-full bg-current/15">
+                    <span class="block h-full rounded-full bg-rec w-4/5"></span>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </article>
+        <article class="panel bg-niebla">
+          <div class="grid items-center gap-6 md:grid-cols-2 md:gap-12">
+            <img
+              src="img/fotos/movil-normal.jpg"
+              width="1200"
+              height="800"
+              alt="La escena fotografiada con el móvil"
+              class="aspect-[3/2] w-full rounded-2xl object-cover shadow-xl"
+            />
+            <div>
+              <p class="panel-numero font-titulo font-bold text-rec">06</p>
+              <h3 class="panel-texto font-titulo font-bold">Móvil</h3>
+              <dl
+                class="mt-6 max-w-md space-y-3 font-tecnica text-xs uppercase"
+              >
+                <div class="flex items-center gap-3">
+                  <dt class="w-28 opacity-70">Calidad</dt>
+                  <dd class="h-2 flex-1 rounded-full bg-current/15">
+                    <span class="block h-full rounded-full bg-rec w-3/5"></span>
+                  </dd>
+                </div>
+                <div class="flex items-center gap-3">
+                  <dt class="w-28 opacity-70">Inmediatez</dt>
+                  <dd class="h-2 flex-1 rounded-full bg-current/15">
+                    <span
+                      class="block h-full rounded-full bg-rec w-full"
+                    ></span>
+                  </dd>
+                </div>
+                <div class="flex items-center gap-3">
+                  <dt class="w-28 opacity-70">Ligereza</dt>
+                  <dd class="h-2 flex-1 rounded-full bg-current/15">
+                    <span
+                      class="block h-full rounded-full bg-rec w-full"
+                    ></span>
+                  </dd>
+                </div>
+                <div class="flex items-center gap-3">
+                  <dt class="w-28 opacity-70">Postureo</dt>
+                  <dd class="h-2 flex-1 rounded-full bg-current/15">
+                    <span class="block h-full rounded-full bg-rec w-2/5"></span>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="bg-piedra px-6 pt-20 pb-10 md:px-12">
+      <div class="mx-auto max-w-7xl">
+        <p
+          class="font-titulo text-[24vw] leading-none font-bold md:text-[14rem]"
+          aria-hidden="true"
+        >
+          click<span class="text-rec">.</span>
+        </p>
+        <div
+          class="mt-12 grid gap-10 border-t border-grafito/15 pt-10 text-sm md:grid-cols-4"
+        >
+          <div>
+            <h2 class="font-titulo text-lg font-bold text-rec">Proyecto</h2>
+            <p class="mt-3 text-carbon">
+              Proyecto final de Maquetación web con hojas de estilo. Grado en
+              Diseño Multimedia, UDIT, curso 2026/27.
+            </p>
+          </div>
+          <div>
+            <h2 class="font-titulo text-lg font-bold text-rec">Equipo</h2>
+            <ul class="mt-3 space-y-1 text-carbon">
+              <li>Álvaro Farrona Delgado</li>
+              <li>Lucía Canosa Navares</li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="font-titulo text-lg font-bold text-rec">Enlaces</h2>
+            <ul class="mt-3 space-y-1">
+              <li>
+                <a href="#inicio" class="hover:text-rec hover:underline"
+                  >Volver arriba ↑</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+        <p class="mt-12 font-tecnica text-[11px] uppercase text-acero">
+          © 2026 · click.
+        </p>
+      </div>
+    </footer>
+
+    <!-- script cnd jquery -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/script.js"></script>
+  </body>
 </html>
-<body class=""></body>
