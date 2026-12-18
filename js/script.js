@@ -237,3 +237,7 @@ if (reducirMovimiento) {
     visor.setAttribute("camera-orbit", "-30deg 75deg 105%");
   });
 }
+
+window.addEventListener("load", function () {
+  ScrollTrigger.refresh();
+});
